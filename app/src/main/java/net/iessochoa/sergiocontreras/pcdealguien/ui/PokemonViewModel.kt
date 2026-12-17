@@ -47,6 +47,7 @@ class PokemonViewModel : ViewModel() {
     // Trae los pokemon de la generación elegida
     fun fetchPokemonByGeneration(generationId: Int) {
         viewModelScope.launch {
+            try {
                 val pokemonList = repository.getPokemonByGeneration(generationId)
                 _uiState.update { currentState ->
                     currentState.copy(
@@ -58,12 +59,10 @@ class PokemonViewModel : ViewModel() {
                 //  2. val pokemon = repository.getPokemonByGeneration(generationId)
                 //  3. Publicar la lista resultante en _uiState (sin perder las generaciones)
 
-            /*
             } catch (e: Exception) {
                 // TODO 6b: Publicar el error en _uiState (en lugar de solo imprimirlo)
                 e.printStackTrace()
             }
-            */
         }
     }
 }
