@@ -1,5 +1,8 @@
 package net.iessochoa.sergiocontreras.pcdealguien.network
 
+import retrofit2.http.GET
+import retrofit2.http.Path
+
 interface PokeApiService {
     // TODO 2: Definir los dos endpoints
     //  1. GET generation/       -> devuelve GenerationListResponse (lista de generaciones)
@@ -12,4 +15,10 @@ interface PokeApiService {
 
     // suspend fun getGenerations...
     // suspend fun getGeneration...
+    @GET("generation")
+    suspend fun getGenerations(): GenerationListResponse
+
+    @GET("generation/{id}")
+    suspend fun getGeneration(@Path("id") id: Int): GenerationResponse
+
 }

@@ -1,5 +1,7 @@
 package net.iessochoa.sergiocontreras.pcdealguien.network
 
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import net.iessochoa.sergiocontreras.pcdealguien.model.Generation
 import net.iessochoa.sergiocontreras.pcdealguien.model.Pokemon
 
@@ -29,27 +31,33 @@ import net.iessochoa.sergiocontreras.pcdealguien.model.Pokemon
 //  - Son DTOs: reflejan el JSON tal cual y solo viven en la capa network.
 
 // Respuesta de la llamada A
+@Serializable
 data class GenerationListResponse(
-    // TODO: Mapear el array "results" (una lista de GenerationSummary)
-    val count: Int = 0
+    // DONE: Mapear el array "results" (una lista de GenerationSummary)
+    val count: Int,
+    val results: List<GenerationSummary>
 )
 
 // Cada elemento de "results"
+@Serializable
 data class GenerationSummary(
-    // TODO: Necesitamos el nombre y la url para luego sacar el ID
-    val name: String = ""
+    // DONE: Necesitamos el nombre y la url para luego sacar el ID
+    val name: String,
+    val url: String
 )
 
 // Respuesta de la llamada B
 data class GenerationResponse(
-    // TODO: Mapear el array "pokemon_species" (una lista de PokemonSpecies)
-    val id: Int = 0
+    // DONE: Mapear el array "pokemon_species" (una lista de PokemonSpecies)
+    val id: Int,
+    @SerialName("pokemon_species") val pokemonSpecies: List<PokemonSpecie>
 )
 
 // Cada elemento de "pokemon_species"
-data class PokemonSpecies(
-    // TODO: Necesitamos el nombre y la url para luego sacar el ID
-    val name: String = ""
+data class PokemonSpecie(
+    // DONE: Necesitamos el nombre y la url para luego sacar el ID
+    val name: String,
+    val url: String
 )
 
 // TODO 4: Convertir los DTOs en modelos de dominio (model/)
@@ -64,5 +72,5 @@ data class PokemonSpecies(
 fun GenerationSummary.toGeneration(): Generation =
     TODO("TODO 4: devolver Generation(id, name)")
 
-fun PokemonSpecies.toPokemon(): Pokemon =
+fun PokemonSpecie.toPokemon(): Pokemon =
     TODO("TODO 4: devolver Pokemon(name, imageUrl)")
