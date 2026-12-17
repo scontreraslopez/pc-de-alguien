@@ -46,6 +46,7 @@ data class GenerationSummary(
     val url: String
 )
 
+@Serializable
 // Respuesta de la llamada B
 data class GenerationResponse(
     // DONE: Mapear el array "pokemon_species" (una lista de PokemonSpecies)
@@ -53,6 +54,7 @@ data class GenerationResponse(
     @SerialName("pokemon_species") val pokemonSpecies: List<PokemonSpecie>
 )
 
+@Serializable
 // Cada elemento de "pokemon_species"
 data class PokemonSpecie(
     // DONE: Necesitamos el nombre y la url para luego sacar el ID
